@@ -1,0 +1,99 @@
+/* v8: graphic language and motion corrections requested by Feshi. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+
+/* The supplied gramophone scene has separately drawn standard and pixel editions. */
+.gm-stage{max-width:760px;margin-inline:auto;background:#1c2147}.gm-scene-v8{aspect-ratio:1;filter:none!important}
+.gm-pixel{display:none}body.pixel .gm-standard{display:none}body.pixel .gm-pixel{display:block;image-rendering:pixelated}
+.gm-scene-v8 .gm-label{visibility:hidden}.gm-scene-v8 .gm-hit{stroke:transparent;stroke-width:6;cursor:pointer}
+.gm-scene-v8 .gm-mug:focus-visible .gm-hit{stroke:#ffc53d}.gm-scene-v8 .gm-mug .gm-in{opacity:0}
+.gm-scene-v8 .gm-mug.go .gm-in{animation:gmsteam 1s var(--ease-out)}
+@keyframes gmsteam{15%{opacity:1}to{opacity:0;transform:translateY(-28px)}}
+.gm-scene-v8.playing .gm-notes path{animation:notes 3.2s calc(var(--i)*-.8s) ease-out infinite}
+.gm-screen{left:16%;top:6%;width:70%;height:51%}
+
+/* Two original, full-size winter characters. */
+.elders{gap:26px}.elder{background:#fffaf0;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:16px;padding-bottom:22px}
+.el-stage{height:344px;background:#d5e6db;border-bottom:3px solid var(--ink);isolation:isolate}
+.e-naneh .el-stage{background:#f2d6d3}.el-stage::before{content:"";position:absolute;inset:30px 16% 0;border:2px solid #1c214733;border-radius:160px 160px 0 0;background:#fff3dc66}
+.el-stage::after{inset:auto 0 0;height:20px;bottom:-6px;background:#fff3dc;border-radius:0;border-top:2px solid var(--ink)}
+.el-char{height:326px;bottom:0}.el-char svg{animation:none;filter:none}
+.elder h3{margin-top:16px;font-size:26px}.elder>small{font-size:14px;opacity:1;color:#4b505c}
+.el-say,.e-santa .el-say{background:#fff3dc;min-height:132px;border:2px solid var(--ink);border-radius:8px;margin:16px 18px;padding:12px 16px}
+.el-say p{font-size:16px;line-height:1.9}.el-ctrl{padding:0 14px;gap:12px}.el-ctrl>span{font-size:14px;font-weight:700}
+.chr-santa .c-wave{transform-origin:88px 250px;animation:v8wave 4.5s ease-in-out infinite}
+@keyframes v8wave{7%,17%{transform:rotate(-9deg)}12%,22%{transform:rotate(0)}}
+body.pixel .chr{filter:url(#px-s)!important;shape-rendering:crispEdges}
+body.pixel .el-stage{background-image:linear-gradient(#1c214714 2px,transparent 2px),linear-gradient(90deg,#1c214714 2px,transparent 2px);background-size:12px 12px}
+body.pixel .chr *{animation-timing-function:steps(5,end)!important}
+
+/* Physical book cover: live Persian type and the unnumbered paper tree. */
+.t-cover .front{background:#fff3dc;box-shadow:inset -12px 0 12px #1c214733;border-radius:18px 3px 3px 18px}
+.book-cover-art{display:block;width:100%;height:100%}body.pixel .book-cover-art{filter:url(#px-s);shape-rendering:crispEdges}
+body.pixel .book-cover-art image{image-rendering:pixelated}
+
+/* One Yalda still-life for the event tile and its folded cover. */
+.ev-card .v8-yalda-art{aspect-ratio:6/5;width:100%;height:auto}.ev-card[data-ev="1"]{background:#fff3dc}
+.v8-yalda-cover{background:#8f1226;color:#fff3dc;gap:10px!important;padding:24px 20px!important;border:8px solid #fff3dc}
+.v8-yalda-cover .ec-kicker{color:#fff3dc;letter-spacing:0;font-size:14px!important}.yalda-cover-tag{border-block:1px solid #ffc53d;padding:3px 14px;color:#ffc53d;font-size:14px}
+.v8-yalda-cover>.v8-yalda-art{width:100%;max-height:52%;height:auto;flex:none}
+.v8-yalda-cover h3{background:transparent;color:#fff3dc;box-shadow:none;border:0;transform:none;padding:0;font-size:clamp(30px,7cqh,46px)}
+.v8-yalda-cover .ec-verse{font-size:clamp(16px,3cqh,20px)!important;margin:0;color:#fff3dc}
+
+/* Fixed geometry, compositor-driven folding. Pixel style never changes folding cadence. */
+.zv{animation:none}.zv-scroll{perspective:2200px;overflow-y:hidden;position:relative}
+.zv:not([data-step="2"]) .zv-scroll,.zv.animating .zv-scroll{overflow-x:hidden}
+.zv-fit{display:block;position:relative;height:100%;transform-style:preserve-3d}
+.zv-strip{position:absolute;left:20px;transform-origin:0 50%;transform-style:preserve-3d;perspective:none!important;transition:none!important}
+.zv-panel{transform-origin:50% 50%;transition:none!important;box-shadow:0 8px 18px #1c214726;backface-visibility:visible}
+.zv.animating .zv-panel,.zv.animating .zv-strip{will-change:transform,opacity}.zv.animating .zv-panel *{animation-play-state:paused!important}
+.zv-panel.shade{filter:none}.zv-panel::after{transition:opacity 180ms ease-out}
+.zp p{font-size:clamp(14px,2.8cqh,18px);line-height:1.85}.zv-hint{font-size:14px}.zv-btn{transition:background 140ms ease,color 140ms ease}
+
+/* Original advent poster, with a coherent set of new Persian number labels. */
+.adv-number{cursor:pointer;pointer-events:auto}.adv-number text,.adv-number path{pointer-events:none}
+.adv-number rect{fill:#fff3dc;stroke:#1c2147;stroke-width:4;transition:fill 160ms ease}
+.adv-number.done rect{fill:#b9e2c8}.adv-number.today rect{fill:#ffc53d}.adv-number:hover rect{fill:#ffc53d}
+.chips{gap:8px}.chip-day{width:auto;min-height:58px;height:auto;padding:3px 7px;display:grid;place-items:center;gap:0;border-radius:7px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:#fffaf0;color:var(--ink)}
+.chip-day span{font-size:11px;line-height:1.3}.chip-day b{font-size:23px;line-height:1.4;font-weight:900}.chip-day.today{background:#ffc53d}.chip-day.done{background:#b9e2c8}
+.door-modal{border-radius:18px}.door-visual{background:#e2eadf;padding:28px 20px;gap:20px}
+.dwin{border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);background:linear-gradient(#1c214712 1px,transparent 1px) 0 0/24px 24px,#fff3dc}
+.advent-gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;background:#ffc53d;perspective:none;transition:transform 420ms var(--ease-out),opacity 260ms ease-out;transform-origin:50% 0}
+.advent-gate svg{width:100%;max-width:240px;height:auto;flex:none}.advent-gate.open{transform:translateY(-103%) rotate(-3deg);opacity:0}
+.gate-kicker{font-weight:700;font-size:16px;color:#1c2147}.gate-day{font-size:20px;font-weight:700;color:#1c2147}
+.advent-gate b{position:static;left:auto;top:auto;translate:none;width:auto;padding:0;background:none;color:#1c2147;border:0;box-shadow:none;border-radius:0;font:900 48px/1.3 Vazirmatn}
+.orn-name{font-weight:900;color:#1c2147}.door-text{padding:24px}.door-text h2{color:#8f1226;font-size:clamp(24px,3vw,34px);line-height:1.5}.d-kicker{font-size:14px;font-weight:700;color:#334d91}
+.d-body{font-size:16px;line-height:2}.d-music{font-size:14px}.door-text .d-nav{margin-top:18px}
+
+/* Restore the neon keepsake tree; the new paper tree is a cover illustration only. */
+.tree-stage{background:#0a0a2a;aspect-ratio:5/6;width:min(100%,calc((100dvh - 190px)*.8333));min-width:min(100%,340px);margin-block:0;touch-action:pan-y}
+
+/* Ten bespoke seasonal illustrations on readable editorial cards. */
+.facts{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:22px}
+.facts li{display:flex;flex-direction:column;perspective:none;min-width:0}
+.fact{min-height:352px;transform:none!important;transform-style:flat;transition:none;isolation:isolate}
+.fx-front,.fx-back{backface-visibility:visible;transform:none;border:3px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);padding:24px 20px;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+.fx-front{background:linear-gradient(var(--c),var(--c)) 0 0/100% 9px no-repeat,#fffaf0;color:var(--ink);opacity:1}
+.fx-art{display:block;width:170px;height:128px;margin-top:8px}.fx-art .festive-spot{width:100%;height:100%}
+.fx-front .fx-n{top:14px;inset-inline-start:14px;background:#fff3dc;rotate:0;border:2px solid var(--ink);min-width:38px;height:32px;font-size:16px;border-radius:6px}
+.fx-front small{background:var(--c);color:#fff;border-radius:5px;font-size:13px;font-weight:700;padding:1px 12px}
+.fx-front b{font-size:17px;line-height:1.85}.fx-front em{font-size:13px;color:#4b505c;opacity:1}
+.fx-back{background:#1c2147;color:#fff3dc;opacity:0;transform:translateY(8px);pointer-events:none}
+.fx-back>span{font-size:17px;line-height:1.95}.fx-back small{color:#ffc53d;font-size:15px}
+.fact[aria-pressed="true"] .fx-front{opacity:0;transform:translateY(-8px);pointer-events:none}
+.fact[aria-pressed="true"] .fx-back{opacity:1;transform:none;pointer-events:auto}
+.fx-favorite{margin-top:12px}body.pixel .festive-spot{filter:url(#px-s);shape-rendering:crispEdges}
+
+.win-photo{overflow:hidden;aspect-ratio:3/2;background:#1c2147}.win-photo .story-window{width:100%;height:100%;object-fit:cover;display:block}
+@media (hover:hover) and (pointer:fine){.el-char:hover{filter:drop-shadow(0 3px 0 #ffc53d)}.fact:hover .fx-front{border-color:var(--c)}}
+@media (max-width:760px){.gm-screen{position:static;width:100%;height:auto}.gm-stage{max-width:100%}.el-stage{height:320px}.el-char{height:306px}.tree-stage{width:100%;min-width:0}.door-visual{padding:22px}.dwin{width:min(270px,100%);height:300px}.door-text{padding:24px 20px}.zv-hint{font-size:13px}.zv header{padding:10px 12px}.facts{gap:20px}.fx-front,.fx-back{padding:24px 18px}}
+@media (prefers-reduced-motion:reduce){.chr .c-wave,.gm-scene-v8 .gm-flakes,.gm-scene-v8 .gm-notes path{animation:none!important}.fx-front,.fx-back,.advent-gate{transition:none!important}}
+body.calm .chr .c-wave,body.calm .gm-scene-v8 .gm-flakes,body.calm .gm-scene-v8 .gm-notes path{animation:none!important}
+/* Keep the whole advent layout inside the page, including medium-width desktop windows. */
+.adv{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px}.adv-side{min-width:0}.poster{width:100%;min-width:0;margin:0;max-width:100%}
+.door-modal .door-stage,.door-modal .door-text{background:#fffaf0;color:#1c2147}.door-modal .d-card{background:#e8edf7;color:#1c2147}.door-modal .door-text h2{color:#8f1226}.door-modal .d-note{color:#334d91}
+.zv-scroll{perspective:1400px}
+/* SVG sampling filters stay on full-size reading panels; fold thumbnails remain stable GPU layers. */
+body.pixel .zv[data-step="1"] .mg,body.pixel .zv[data-step="1"] .chr,body.pixel .zv.animating .mg,body.pixel .zv.animating .chr{filter:none!important;shape-rendering:crispEdges}
+body.pixel .s-santa .chr{filter:url(#px)!important}
+@media (max-width:760px){.adv{grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:14px}.poster{width:min(100% - 12px,(100dvh - 160px)*.8055);min-width:0;margin-inline:auto}}
+.door-modal .door-text{text-shadow:none}.door-modal .d-kicker{opacity:1}.door-modal .d-body{color:#1c2147}

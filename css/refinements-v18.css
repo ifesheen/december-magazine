@@ -1,0 +1,25 @@
+/* One usable spread per viewport, with natural scrolling on small screens. */
+.kit-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:9px 0 0}.kit-page-count{font-size:12px;min-width:115px;text-align:center}.kit-pagination button{min-height:32px;font-size:12px}.kit-grid>.kd[hidden]{display:none!important}
+#books .bcover{height:auto!important;aspect-ratio:var(--cover-ratio, .66)!important;width:100%;max-height:none!important}#books .bcover>.edition-cover{object-fit:fill!important}
+.memory-candle-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.memory-glow{transform-box:fill-box;transform-origin:center;animation:memory-glow 2.7s ease-in-out infinite alternate}.memory-flame{transform-box:fill-box;transform-origin:50% 100%;animation:memory-flame 1.7s ease-in-out infinite alternate}.pixel .memory-candle-light{filter:url(#px-s)}
+@keyframes memory-glow{0%,100%{opacity:.42;transform:scale(.94)}23%{opacity:.7;transform:scale(1.04)}57%{opacity:.5;transform:scale(.98)}81%{opacity:.76;transform:scale(1.06)}}
+@keyframes memory-flame{0%,100%{opacity:.6;transform:rotate(-2deg) scaleX(.97)}35%{opacity:.8;transform:rotate(2deg) scaleY(1.04)}67%{opacity:.65;transform:rotate(-1deg) scaleX(1.03)}}
+body.calm .memory-candle-light *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.memory-candle-light *{animation:none!important}}
+@media(min-width:1000px) and (min-height:600px){
+ #s-quiz .sheet-content,#s-survey .sheet-content{height:var(--body-room)!important;display:grid;align-items:center;min-height:0}
+ #s-quiz #quiz{width:min(100%,760px);margin:0 auto}#s-quiz .q-card{margin:12px auto 0}
+ #s-survey .survey-spread{height:auto!important;width:100%;align-items:center}
+ #s-library .sheet-content{height:var(--body-room)!important}#s-library .feature-deck{height:100%;display:flex;flex-direction:column}#s-library #library-feature-0:not([hidden]){flex:1;display:grid;place-items:center;min-height:0}
+ #s-library #books{width:min(100%,760px);margin:auto;justify-content:center;align-items:start}
+ #s-library #books .book-card{display:flex;flex-direction:column;align-items:center;padding:6px;min-width:0}
+ #s-library #books .bcover{width:min(100%,calc(clamp(130px,calc(var(--body-room) - 115px),260px) * var(--cover-ratio,.66)))!important;flex:none}
+ #s-recipe .kit-grid{gap:9px}#s-recipe .kd{min-height:0;padding:7px!important}#s-recipe .kit-pagination{margin-top:7px}
+}
+@media(max-width:999px){.memory-picture .mag-art,.memory-picture>.pxv{object-position:center!important}#books .bcover{max-width:180px}.kit-pagination button{min-height:44px}}
+#s-recipe:has(#recipe-feature-0[hidden]) .kit-pagination{display:none}
+@media(min-width:1000px) and (min-height:600px) and (max-height:740px){
+ #s-quiz .sheet-card>.band{padding:7px 14px;min-height:0}#s-quiz .s-title{font-size:24px;line-height:1.5}#s-quiz .band>p{font-size:11px;margin:3px 0 0;line-height:1.5}#s-quiz .band .tag{font-size:10px}
+ #s-quiz .q-stats{gap:5px}#s-quiz .q-stats span{font-size:11px;padding:1px 9px}#s-quiz .q-stats b{font-size:13px}#s-quiz .q-level{margin:4px 0;height:22px}#s-quiz .q-level .ic{width:19px;height:19px}
+ #s-quiz .q-card{padding:12px;margin-top:8px}#s-quiz .q-card h3{font-size:15px;line-height:1.6;margin:0 0 8px}#s-quiz .opts{gap:7px}#s-quiz .opts button{min-height:36px;font-size:12px;padding:4px 8px}#s-quiz .q-why{font-size:11px;line-height:1.7;margin-top:7px}#s-quiz .q-why:empty{display:none}
+}

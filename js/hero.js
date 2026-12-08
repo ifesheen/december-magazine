@@ -1,0 +1,60 @@
+/* Imaginary snowy Tehran at Christmas, in the existing navy-outline storybook style. */
+window.H = window.H || {};
+H.hero = (function () {
+  const L = "#1c2147", K = `stroke="${L}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`, k = `stroke="${L}" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"`;
+  const rnd = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const cloud = (x, y, s, cls) => `<g class="h-cloud ${cls}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M0 40C-26 40-30 6 0 4C2-24 46-30 58-4C74-18 108-8 104 14C132 12 134 42 108 42Z" fill="#fffaf0" ${K}/></g></g>`;
+  const win = (x, y, w, h, lit, d) => `<path d="M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z" fill="${lit ? "#ffd166" : "#2f4b8f"}" ${k} ${lit ? `class="h-win" style="--d:${d}s"` : ""}/><path d="M${x + w / 2} ${y + 3}V${y + h}M${x} ${y + h * .55}H${x + w}" stroke="${L}" stroke-width="2"/>`;
+  const roof = (x, y, w) => `<path d="M${x - 10} ${y}h${w + 20}l-18 -34h${-w + 16}Z" fill="#c9353f" ${K}/>${Array.from({ length: Math.floor(w / 26) }, (_, i) => `<path d="M${x + 12 + i * 26} ${y - 28}l-5 24" stroke="${L}" stroke-width="2" opacity=".55"/>`).join("")}<path d="M${x - 12} ${y - 2}q12 14 24 0t24 0 24 0 ${Array.from({ length: Math.max(0, Math.floor((w - 70) / 24)) }, () => "t24 0").join(" ")}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M${x + 8} ${y - 36}h${w - 16}" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`;
+  const lamp = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0v-78M-12 0h24" ${K} fill="none"/><circle class="h-glow" cy="-92" r="30" fill="#ffd166" opacity=".3"/><path d="M-12-80h24l-5-24h-14Z" fill="#ffe08a" ${k}/><path d="M-13-105q13-14 26 0Z" fill="#fff" ${k}/></g>`;
+  const person = (x, y, coat, hat, s, cls) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="h-walk ${cls || ""}"><path d="M-7-4l-4 22M8-4l5 22" ${K} fill="none"/><path d="M-17 2Q-17-42 0-44Q17-42 18 2Z" fill="${coat}" ${K}/><circle cy="-56" r="13" fill="#f1c19c" ${k}/><path d="M-14-60q14-24 28 0Z" fill="${hat}" ${k}/><circle cy="-74" r="5" fill="#fff" ${k}/><path d="M-11-42q11 9 22 0l4 18" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>`;
+  function scene() {
+    const r = rnd(41), sky = "M60 640V330C60 120 300 56 600 56s540 64 540 274v310Z";
+    const flakes = (n, cls) => `<g class="h-snow ${cls}">${Array.from({length:n},()=>{const x=(80+r()*1040).toFixed(0),y=r()*520,s=(1.5+r()*2.5).toFixed(1);return `<circle cx="${x}" cy="${y.toFixed(0)}" r="${s}"/><circle cx="${x}" cy="${(y-520).toFixed(0)}" r="${s}"/>`;}).join('')}</g>`;
+    const bulbs = (x,y,w) => `<path d="M${x} ${y}q${w/2} 34 ${w} 0" fill="none" stroke="${L}" stroke-width="3"/>${Array.from({length:8},(_,i)=>`<circle class="h-star" style="--d:${i*.3}s" cx="${x+12+i*(w-24)/7}" cy="${y+4+Math.sin(i/7*Math.PI)*15}" r="5" fill="${['#ffc53d','#e63946','#b5e5ce'][i%3]}" stroke="${L}" stroke-width="1.5"/>`).join('')}`;
+    const planeTree = (x,y,s,flip=1) => `<g transform="translate(${x} ${y}) scale(${s*flip} ${s})"><path d="M-9 0-5-104 0-198 7-103 10 0Z" fill="#b27a60" ${K}/><g fill="none" stroke="#b27a60" stroke-width="9" stroke-linecap="round"><path d="M0-76-42-125-61-181M-24-107-61-125-78-155M3-109 41-159 48-200M27-143 68-157 84-182M0-155-27-180-34-217"/></g><g stroke="#fffaf0" stroke-width="5" fill="none" stroke-linecap="round"><path d="m-43-133-18-48m-1 48-15-22m118-14 7-31m21 35 14-17M-27-187l-7-30"/></g></g>`;
+    const block = (x,y,w,h,fill,shop) => `<g class="h-tehran-block"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${K}/><path d="M${x-6} ${y}h${w+12}v14H${x-6}Z" fill="#fffaf0" ${K}/><path d="M${x+5} ${y-4}q${w/2}-12 ${w-10} 0" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/>${Array.from({length:3},(_,i)=>`<rect x="${x+14+i*(w-24)/3}" y="${y+30}" width="${w/3-14}" height="42" rx="3" fill="${i%2?'#334d91':'#ffd166'}" ${k}/><path d="M${x+14+i*(w-24)/3} ${y+51}h${w/3-14}" stroke="${L}" stroke-width="2"/>`).join('')}<path d="M${x+10} ${y+88}h${w-20}" stroke="#9b524b" stroke-width="2" stroke-dasharray="18 5"/><rect x="${x+11}" y="${y+h-65}" width="${w-22}" height="59" rx="5" fill="#1e706a" ${K}/><path d="M${x+w/2} ${y+h-65}v59" ${k}/><rect x="${x+24}" y="${y+h-104}" width="${w-48}" height="31" rx="5" fill="#fff3dc" ${k}/><text x="${x+w/2}" y="${y+h-82}" text-anchor="middle" direction="rtl" font-family="Estedad" font-size="20" font-weight="800" fill="${L}">${shop}</text>${bulbs(x+8,y+18,w-16)}</g>`;
+    const deer = x => `<g transform="translate(${x} 0)"><g class="h-deer"><ellipse cx="20" cy="20" rx="19" ry="11" fill="#a8693a" ${k}/><path d="M34 14l10-16" stroke="#a8693a" stroke-width="8" stroke-linecap="round"/><ellipse cx="48" cy="-4" rx="10" ry="7" fill="#a8693a" ${k}/><path d="M44-10l-5-12M42-16l-8-3M52-10l5-12M54-16l8-2M8 28l-8 12M18 30v13M30 28l8 12M36 24l12 8" ${k} fill="none"/><circle cx="58" cy="-3" r="3.5" fill="#e5383b"/></g></g>`;
+    return H.art.xml(`<svg class="hero-scene hero-tehran" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تهران خیال‌انگیز در شب برفی کریسمس؛ برج آزادی، برج میلاد، کوه‌های البرز و تاکسی زرد">
+      <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22336f"/><stop offset=".65" stop-color="#596fae"/><stop offset="1" stop-color="#e4a6b0"/></linearGradient><clipPath id="harch"><path d="${sky}"/></clipPath></defs>
+      <path d="M30 640V326C30 92 290 24 600 24s570 68 570 302v314" fill="none" stroke="${L}" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" class="h-dash"/>
+      <g clip-path="url(#harch)"><rect x="60" y="40" width="1080" height="610" fill="url(#hsky)"/>
+        ${Array.from({length:30},()=>`<circle class="h-star" style="--d:${(r()*3).toFixed(1)}s" cx="${(90+r()*1020).toFixed(0)}" cy="${(80+r()*180).toFixed(0)}" r="${(1.5+r()*1.8).toFixed(1)}" fill="#fff3dc"/>`).join('')}
+        <path d="M354 115a34 34 0 1 0 34 49 30 30 0 1 1-34-49Z" fill="#ffe9a8" ${k}/>
+        <g data-landmark="alborz"><path d="M60 366 159 307 231 333 318 221 388 302 474 262 547 319 640 215 718 296 779 257 867 324 949 267 1044 323 1140 281V477H60Z" fill="#a0aed4" ${k}/><path d="m270 282 48-61 70 81-43-25-24 8-18-21-19 25ZM598 267l42-52 78 81-39-21-24 7-17-23-20 19ZM917 294l32-27 53 33-38-10-14 8-16-10Z" fill="#fffaf0"/><path d="M60 391 157 355 249 385 370 326 489 384 579 345 681 389 800 337 939 386 1041 350 1140 375V489H60Z" fill="#7187bb" ${k}/></g>
+        <g fill="#51659b" stroke="${L}" stroke-width="2" opacity=".8">${[[99,414,48,65],[147,390,47,89],[215,421,37,58],[755,415,50,64],[801,393,42,86],[985,414,43,65],[1033,386,44,93]].map(([x,y,w,h])=>`<path d="M${x} 492V${y}h${w}v102Z"/>`).join('')}</g>
+        <g data-landmark="milad" transform="translate(908 124)"><path d="M-15 360-8 122H8l15 238Z" fill="#e8d8c6" ${k}/><path d="M0 0v55" stroke="${L}" stroke-width="4"/><path d="M-7 54h14l10 35H-17Z" fill="#e8d8c6" ${k}/><path d="M-34 91-25 72H25l9 19-13 34H-21Z" fill="#fff3dc" ${K}/><path d="M-31 93h62M-24 107h48" stroke="#3b62e0" stroke-width="5"/><path d="M-20 76v14m13-14v14m14-14v14m13-14v14" ${k}/><path d="M-31 71q31-9 62 0" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M-11 360h27" stroke="#fff3dc" stroke-width="3"/></g>
+        ${planeTree(167,518,.92)}${planeTree(1054,516,.9,-1)}
+        ${block(171,360,195,160,'#dca58d','')}${block(941,366,161,154,'#d9b994','کتاب‌فروشی')}
+        <path d="M60 512q270-16 540 0t540 0v138H60Z" fill="#f4f6fb" ${K}/>
+        <ellipse cx="572" cy="527" rx="193" ry="22" fill="#c9d8e9" ${k}/>
+        <g data-landmark="azadi">
+          <path d="M508 218H636V306C636 402 679 456 742 522H631C613 440 597 405 572 379C547 405 531 440 513 522H402C465 456 508 402 508 306Z" fill="#fff3dc" ${K}/>
+          <path d="M636 218 660 231V310Q661 413 768 511L742 522Q636 409 636 306Z" fill="#d5c8b7" ${K}/>
+          <path d="M508 218H636M519 245h106" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/>
+          <path d="M528 242v44m22-44v44m22-44v44m22-44v44m22-44v44" stroke="#334d91" stroke-width="7"/>
+          <g fill="none" stroke="#8995ae" stroke-width="2.3"><path d="M520 299Q522 394 430 506M536 300Q538 389 461 510M552 300Q555 373 490 511M624 299Q622 394 714 506M608 300Q606 389 683 510M592 300Q589 373 654 511"/><path d="M508 323q64 18 128 0M504 345q68 27 136 0M493 370q79 36 158 0M480 396q30 16 62 20m60 0q32-4 62-20M460 428l63 20m98 0 63-20M439 462l73 22m120 0 73-22"/></g>
+          <path d="M513 522Q537 414 572 379Q607 414 631 522" fill="none" stroke="#3b62e0" stroke-width="8"/>
+          <path d="M523 522Q544 435 572 406Q600 435 621 522" fill="none" stroke="#a8dcff" stroke-width="3"/>
+          <circle cx="572" cy="322" r="15" fill="none" stroke="#17855c" stroke-width="8"/><path d="m561 337 11-9 11 9-11 4Z" fill="#e63946"/>
+          <path d="M508 216q64-9 128 0" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <path d="M500 535 412 595h342l-112-60" fill="#f2d4c6" stroke="${L}" stroke-width="2"/>
+        <path d="M60 611q270-7 540 0t540 0v39H60Z" fill="#8d9db9" ${K}/><path d="M70 630h1060" stroke="#fff3dc" stroke-width="4" stroke-dasharray="32 28"/>
+        ${lamp(383,578)}${lamp(819,578)}
+        <g transform="translate(291 559)">${H.art.pine(0,22,157,{lights:1,star:1})}${H.art.gift(10,12,.9,'#e5383b','#ffd166')}${H.art.gift(45,16,.65,'#3b62e0','#fff3dc')}</g>
+        <g class="h-car h-taxi" data-landmark="taxi"><path d="M0 0q0-20 22-20 12-26 40-26t38 26q26 2 26 20v8H0Z" fill="#ffc53d" ${K}/><path d="M32-20q10-18 28-18v18ZM66-38q18 2 24 18H66Z" fill="#cfe9ff" ${k}/><path d="M24-42q36-18 70 6" stroke="#fffaf0" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="51" y="-55" width="24" height="10" rx="2" fill="#fff3dc" ${k}/><path d="M12-1h103" stroke="${L}" stroke-width="3" stroke-dasharray="8 5"/><circle cx="30" cy="10" r="13" fill="${L}"/><circle cx="96" cy="10" r="13" fill="${L}"/><circle cx="30" cy="10" r="4.5" fill="#fff3dc"/><circle cx="96" cy="10" r="4.5" fill="#fff3dc"/></g>
+        ${person(464,575,'#17855c','#e5383b',1,'b')}${person(502,579,'#3b62e0','#ffd166',.75)}${person(740,577,'#c9353f','#fff3dc',1.05,'c')}
+        <g class="h-bob" transform="translate(700 552)" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"><circle cy="14" r="22" fill="#fffaf0"/><circle cy="-18" r="15" fill="#fffaf0"/><path d="M-14-8q14 8 28 0l2 8q-16 8-32 0Z" fill="#e5383b"/><path d="M-13-30h26v-16h-26Z" fill="#17855c"/><path d="M-19-30h38" stroke-width="5"/><path d="M2-19l18 3-18 3Z" fill="#ff8a3d"/><circle cx="-6" cy="-23" r="2.2" fill="${L}"/><circle cx="5" cy="-23" r="2.2" fill="${L}"/><circle cy="8" r="2.4" fill="${L}"/><circle cy="19" r="2.4" fill="${L}"/><path d="M-20 6l-20-12M20 6l20-12" fill="none"/></g>
+        <svg x="156" y="480" width="105" height="123" viewBox="0 0 400 460">${H.chars.naneh().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>
+        <g class="h-sleigh" role="img" aria-label="سورتمه‌ی پر از کادو در آسمان"><image class="sky-sleigh" href="assets/img/gift-sleigh.svg" x="30" y="-62" width="150" height="110" preserveAspectRatio="xMidYMid meet"/></g>
+        <g fill="#fffaf0">${flakes(38,'far')}${flakes(22,'near')}</g>
+      </g><path d="${sky}" fill="none" stroke="${L}" stroke-width="5"/><path d="M40 646h1120" ${K}/>
+    </svg>`);
+  }
+  const polaroid = (art, name, to, cls) => `<button type="button" class="h-polaroid ${cls}" data-open="${to}"><span class="tape" aria-hidden="true"></span><span class="ph">${art}</span><b>${name}</b></button>`;
+  function mount(el) {
+    el.querySelector("#hero-art").innerHTML = scene() + polaroid(`<img class="mag-art" src="assets/img/yalda-tray.svg" alt="سینی شب یلدا">`, "سفره‌ی یلدا", "table", "right") + polaroid(`<img class="mag-art" src="assets/img/advent-paper-cut.png" alt="درخت کریسمس کاغذی">`, "درخت کریسمس", "mytree", "left");
+  }
+  return { mount, scene };
+})();

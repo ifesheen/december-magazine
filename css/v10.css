@@ -1,0 +1,38 @@
+/* Advent belongs to its paper scene, rather than a framed poster pasted on it. */
+.spread.s-advent{background:#c28d95;color:#1c2147}
+.s-advent::after{display:none}
+.s-advent .page-inner{max-width:none;padding:20px 30px;background:radial-gradient(ellipse at 30% 40%,#f0bd9b30,transparent 65%)}
+.s-advent .adv{align-items:center;gap:clamp(20px,4vw,60px)}
+.s-advent .poster{border:0!important;box-shadow:none!important;border-radius:0!important;background:none;padding:0;outline:0;transform:none;overflow:visible}
+.s-advent .poster>img{display:block;width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);-webkit-mask-composite:source-in}
+.s-advent .lead{font-size:16px;line-height:2;max-width:48ch}
+.s-advent .adv-title{color:#fff3dc;text-shadow:0 2px 0 #8f4258}
+.s-advent .adv-stat{color:#1c2147}.s-advent .hint{color:#1c2147;opacity:1}
+.s-advent .bar{background:#fffaf0}.s-advent .chip-day{color:#1c2147}
+
+/* A real ornament box and six editable neon-light palettes. */
+.tree-edit-hint{font-size:14px;line-height:1.9;margin:0}
+.tree-side h3{margin:12px 0 0}.tree-side #tree-selected{font-size:14px;font-weight:700;margin:0;color:#334d91}
+.tree-edit-actions{display:flex;gap:8px;flex-wrap:wrap}.tree-edit-actions .pill{font-size:13px;padding:4px 10px;flex:1;min-height:44px}
+.tree-colors{border:0;padding:0;margin:8px 0 0;min-width:0}.tree-colors legend{font-weight:900;font-size:16px;margin-bottom:8px}
+#tree-palettes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tree-palette{display:grid;place-items:center;gap:4px;min-height:64px;border:2px solid #1c2147;border-radius:8px;background:#fffaf0;padding:5px 3px;font-size:12px;font-weight:700}
+.tree-palette i{width:34px;height:20px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);border:1px solid #1c2147;border-radius:4px}
+.tree-palette[aria-pressed=true]{background:#ffc53d;box-shadow:2px 2px 0 #1c2147}
+.tree-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:360px;overflow:auto;padding:3px 4px 8px;scrollbar-width:thin}
+.tree-catalog .miss{border:2px solid #1c2147;min-height:76px;font-size:12px;background:#fffaf0}
+.tree-catalog .miss .ic{filter:none;width:36px;height:36px}
+.tree-catalog .miss[aria-pressed=true]{background:#ffc53d}
+.hung.selected{outline:4px solid #fff;outline-offset:3px;animation:none;z-index:5}
+
+/* The art is present in the scene and brings the reward. */
+.korsi-extra{pointer-events:none}body.pixel .korsi{filter:url(#px-s)}body.pixel .korsi-extra{filter:none;image-rendering:pixelated}
+.reward{overflow:auto;padding:20px 12px}.reward-card{width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 40px);overflow:auto;padding-top:12px}
+.reward-art{width:min(290px,100%);height:auto;display:block;margin:0 auto -6px;animation:mag-arrive 650ms cubic-bezier(.23,1,.32,1) both}
+.reward-gift{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;color:#8f1226}.reward-gift .ic{width:36px;height:36px}
+.reward-card h2{font-size:clamp(25px,5vw,36px)}body.pixel .reward-art{image-rendering:pixelated;filter:url(#px-s)}
+@keyframes mag-arrive{from{transform:translateX(-70px) translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:760px){.s-advent .page-inner{padding:18px 12px}.s-advent .adv{gap:16px}.tree-catalog{grid-template-columns:repeat(4,minmax(0,1fr));max-height:320px}.tree-catalog .miss{font-size:11px;min-height:72px}#tree-palettes{grid-template-columns:repeat(3,minmax(0,1fr))}.reward-art{width:min(240px,100%)}}
+@media (max-width:360px){.tree-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.s-advent .page-inner{padding-inline:10px}}
+@media (prefers-reduced-motion:reduce){.reward-art{animation:none}}
+body.calm .reward-art{animation:none}

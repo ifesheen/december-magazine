@@ -1,0 +1,19 @@
+/* v14: a single rounded book edge, without nested black page frames.
+   Applies to both themes; pixel illustration geometry remains unchanged. */
+:root{--book-corner:22px;--panel-corner:18px;--control-corner:11px}
+#book .board{border:0!important;border-radius:26px!important;box-shadow:0 10px 24px #16110f26!important}
+#book .board::after{border-radius:var(--book-corner)!important}
+#book .spreads{border-radius:var(--book-corner);isolation:isolate}
+#book .spread{border:0!important;outline:0!important;box-shadow:none!important;border-radius:var(--book-corner)!important;overflow:hidden}
+#book .page-inner>.sheet-card{border:0!important;outline:0!important;box-shadow:none!important;border-radius:var(--panel-corner)!important;overflow:hidden}
+#book .sheet-card>.band{border:0!important;box-shadow:none!important;border-radius:var(--panel-corner) var(--panel-corner) 0 0!important}
+#book .sheet-card>.body{border:0!important;box-shadow:none!important;border-radius:0 0 var(--panel-corner) var(--panel-corner)}
+html body :is(.m-box,.toc,.winter-guide,.box,.q-card,.poster-card,.meme,.mission,.folder,.d-page,.player,.amb,.rec,.korsi-wrap,.tree-stage,.spot figure,.flip>span,.zine,.reward-card,.podcast,.hello-art,.ev-card .mg,.zv-panel,.dish-info,.toast,.fx-front,.fx-back,.bookcase){border-radius:var(--panel-corner)!important}
+html body.pixel :is(.m-box,.toc,.winter-guide,.box,.q-card,.poster-card,.meme,.mission,.folder,.d-page,.player,.amb,.rec,.korsi-wrap,.tree-stage,.spot figure,.flip>span,.zine,.reward-card,.podcast,.hello-art,.ev-card .mg,.zv-panel,.dish-info,.toast,.fx-front,.fx-back,.bookcase){border-radius:var(--panel-corner)!important}
+html body :is(.btn,.pill,.opt,.chip-day,.opts button,.d-tabs button,.tracks button,.tree-palette,.tree-catalog .miss,input,textarea,select,.tag){border-radius:var(--control-corner)!important}
+html body.pixel :is(.btn,.pill,.opt,.chip-day,.opts button,.d-tabs button,.tracks button,.tree-palette,.tree-catalog .miss,input,textarea,select,.tag){border-radius:var(--control-corner)!important}
+#book .tree-catalog .miss{border-radius:var(--control-corner)!important}
+/* Contain colored headers and pictures within their actual rounded surfaces. */
+:is(.q-card,.poster-card,.meme,.player,.rec,.korsi-wrap,.tree-stage,.ev-card .mg,.fx-front,.fx-back){overflow:hidden}
+#s-story .polaroid{border-radius:var(--panel-corner)!important;overflow:hidden}
+@media(max-width:600px){:root{--book-corner:18px;--panel-corner:14px;--control-corner:10px}#book .board{border-radius:22px!important}}

@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>December wallpaper source (1080 x 2340)</title>
+<link rel="stylesheet" href="../css/site.css">
+<canvas id="wall" width="1080" height="2340" style="width:360px;height:780px"></canvas>
+<script src="../js/art.js"></script>
+<script>
+/* Draws the phone wallpaper that the spot-the-difference game gives as its prize.
+   The magazine ships the result as assets/img/wallpaper.jpg; run this page
+   again and save window.wallpaper if the artwork changes. */
+(async () => {
+  const W = 1080, Hh = 2340, c = document.getElementById("wall"), x = c.getContext("2d");
+  const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  await Promise.all([document.fonts.load("900 140px Estedad"), document.fonts.load("600 44px Estedad")]);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const night = H.art.C.night;
+
+  const sky = x.createLinearGradient(0, 0, 0, 1700);
+  sky.addColorStop(0, "#080d22"); sky.addColorStop(.42, "#27204f"); sky.addColorStop(.68, "#5a1d3c"); sky.addColorStop(1, night);
+  x.fillStyle = sky; x.fillRect(0, 0, W, Hh);
+  for (let i = 0; i < 260; i++) { x.globalAlpha = .15 + rnd() * .7; x.fillStyle = "#fff"; x.beginPath(); x.arc(rnd() * W, rnd() * 1600, .8 + rnd() * 2.4, 0, 7); x.fill(); }
+  x.globalAlpha = 1;
+
+  /* a big warm moon behind the sleigh */
+  const glow = x.createRadialGradient(560, 900, 240, 560, 900, 640);
+  glow.addColorStop(0, "rgba(255,214,140,.55)"); glow.addColorStop(1, "rgba(255,214,140,0)");
+  x.fillStyle = glow; x.fillRect(0, 200, W, 1400);
+  const moon = x.createRadialGradient(480, 810, 30, 560, 900, 360);
+  moon.addColorStop(0, "#fff6da"); moon.addColorStop(1, "#f2cd7e");
+  x.fillStyle = moon; x.beginPath(); x.arc(560, 900, 350, 0, 7); x.fill();
+  x.fillStyle = "rgba(190,140,70,.16)"; for (const [a, b, r] of [[420, 740, 46], [690, 700, 28], [740, 1020, 54], [390, 1030, 24]]) { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }
+
+  /* snowy village, its flat sky faded into ours */
+  const svg = H.art.village({ moon: 1 }, { fit: "xMidYMid meet" }).replace("<svg ", '<svg width="1200" height="800" ');
+  const village = await load("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+  const vh = 860, vw = vh * 1.5, low = document.createElement("canvas"); low.width = W; low.height = vh;
+  const l = low.getContext("2d"); l.drawImage(village, (W - vw) / 2, 0, vw, vh);
+  const fade = l.createLinearGradient(0, 0, 0, 330); fade.addColorStop(0, "rgba(0,0,0,1)"); fade.addColorStop(1, "rgba(0,0,0,0)");
+  l.globalCompositeOperation = "destination-out"; l.fillStyle = fade; l.fillRect(0, 0, W, 330);
+  x.drawImage(low, 0, Hh - vh);
+
+  const sleigh = await load("../assets/img/gift-sleigh.svg");
+  x.drawImage(sleigh, 190, 650, 720, 528);
+
+  x.direction = "rtl"; x.textAlign = "center";
+  x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 24; x.shadowOffsetY = 6;
+  x.fillStyle = "#ffd873"; x.font = "900 140px Estedad"; x.fillText("شب‌های برفی", W / 2, 1535);
+  x.fillStyle = "#fff4e0"; x.font = "600 44px Estedad"; x.fillText("مجله‌ی دیسمبر · ۲۰۲۶", W / 2, 1625);
+  x.shadowColor = "transparent";
+
+  for (let i = 0; i < 150; i++) { x.globalAlpha = .35 + rnd() * .5; x.fillStyle = "#fff"; x.beginPath(); x.arc(rnd() * W, rnd() * Hh, 1.5 + rnd() * (i % 12 ? 3.5 : 8), 0, 7); x.fill(); }
+  x.globalAlpha = 1;
+
+  const thumb = document.createElement("canvas"); thumb.width = 270; thumb.height = 585; thumb.getContext("2d").drawImage(c, 0, 0, 270, 585);
+  window.wallpaper = c.toDataURL("image/jpeg", .9);
+  window.wallpaperThumb = thumb.toDataURL("image/jpeg", .85);
+})();
+</script>

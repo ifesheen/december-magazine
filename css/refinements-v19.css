@@ -1,0 +1,127 @@
+/* One sheet of paper sweeping across the new page (see js/book.js). */
+.curl-stage{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden;border-radius:inherit}
+.curl-sheet{position:absolute;top:-3%;left:0;height:106%;will-change:transform;transform-origin:50% 50%;
+ background:linear-gradient(90deg,rgba(30,14,10,0) 0%,rgba(30,14,10,.16) 9%,#e9dcc2 16%,#fffaf0 34%,#fffdf7 60%,#f3e7cd 80%,#fff8ea 90%,#cdbb98 94%,rgba(30,14,10,.28) 95%,rgba(30,14,10,0) 100%)}
+.curl-sheet.back{background:linear-gradient(270deg,rgba(30,14,10,0) 0%,rgba(30,14,10,.16) 9%,#e9dcc2 16%,#fffaf0 34%,#fffdf7 60%,#f3e7cd 80%,#fff8ea 90%,#cdbb98 94%,rgba(30,14,10,.28) 95%,rgba(30,14,10,0) 100%)}
+body #s-story figcaption.hand,.memory-picture figcaption{inset:auto 0 20px!important;background:transparent!important;box-shadow:none!important;border:0!important;padding:0 12px!important;text-align:center;overflow:visible!important}
+.picture-label{display:inline-block;background:var(--mustard,#ffca3c);color:var(--ink,#181515);border:var(--bw,2px) solid var(--ink,#181515);border-radius:8px;padding:4px 12px;line-height:1.6;font-size:13px;font-weight:800;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink,#181515);max-width:100%;text-wrap:balance}
+.pixel .picture-label{transform:none;font-family:inherit}.picture-label:focus{outline:none}
+@media(max-width:599px){.picture-label{font-size:12px;padding:5px 9px}.memory-picture figcaption{bottom:15px!important}}
+/* Page entry must not replay delayed fades beneath the turning sheet. */
+#spreads .poster-card,#spreads .art img,#spreads .bcover img{animation:none!important}
+
+/* Phone: the guide icon is hidden, so its 45px grid column must go too. */
+@media(max-width:600px){.winter-guide{grid-template-columns:1fr}}
+
+/* ===== QA fixes (2026-12-08) ===== */
+
+/* Two guests, phone: the base rule centres the character with `translate`, which `transform:none` did not cancel. */
+@media(max-width:600px){#s-santa .el-char{translate:none}#s-santa .el-char.hop{animation-name:elhop-phone}}
+@keyframes elhop-phone{40%{translate:0 -14px}}
+
+/* Two guests, short laptop: the art stage collapsed to 40px, so put the art beside the text. */
+@media(min-width:601px) and (min-height:501px) and (max-height:700px){
+ #s-santa .elder{display:grid;grid-template-columns:minmax(110px,34%) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:0 8px;padding:8px}
+ #s-santa .el-stage{grid-column:1;grid-row:1/5;height:100%;min-height:0;border:0;border-radius:12px}
+ #s-santa .elder h3,#s-santa .elder>small,#s-santa .el-say,#s-santa .el-ctrl{grid-column:2}
+ #s-santa .el-char{height:auto;width:96%;max-height:100%}
+}
+
+/* Short laptop: contents list was cut off at the bottom. */
+@media(min-width:900px) and (max-height:820px){
+ .s-welcome .toc-list{gap:2px 12px;margin-top:6px}
+ .s-welcome .toc-list button{min-height:34px!important;padding:3px 8px}
+ .s-welcome .pg-toc .toc-foot{display:none}
+}
+@media(min-width:1000px) and (max-height:660px){
+ .s-welcome .hello-art{height:165px;width:min(100%,260px);margin-inline:auto}.s-welcome .hello-art>img{max-height:160px}.s-welcome .hello-title{font-size:28px}
+ .s-welcome .pg{padding:10px 22px}.s-welcome .hello-sign{margin-top:4px}.s-welcome .hello-sign .mascot{width:52px}
+}
+
+/* Short laptop: the Divan cover was squashed into a strip. */
+@media(min-width:1000px) and (max-height:700px){
+ .s-fal .fal-inner{gap:3px;padding:6px 14px}
+ .s-fal .fal-inner>.tag{display:none}
+ .s-fal .fal-inner>.s-title{font-size:28px;line-height:1.5;margin:0}
+ .s-fal .fal-steps{margin:0}
+ .s-fal .fal-actions .niyat{width:78px;height:78px;font-size:14px;line-height:1.3}
+ .s-fal .fal-actions .niyat small{font-size:10px;line-height:1.3}
+ .s-fal .fal-stage:not(.opened) .divan{width:170px;height:100%;min-height:170px}
+}
+
+/* Short laptop: film posters shrank to thin strips; keep them readable and let the page scroll. */
+@media(min-width:1000px) and (max-height:700px){
+ #s-watch .reel,body.pixel #s-watch .reel{width:min(100%,640px)}
+}
+
+/* Narrow laptop: the right hanging bell and its string ran across the text. */
+@media(max-width:1200px){.dec.hang.h4{display:none}}
+@media(min-width:1000px) and (max-width:1200px){#s-advent .page-inner{padding-right:48px!important}}
+
+/* Phone: holly and snowman covered page text; the page counter sat on the book's frame. */
+@media(max-width:600px){
+ .decor .deco-sprig.c-tl,.decor .deco-sprig.c-tr{width:46px;top:-8px}
+ .wm-snowman{display:none}
+ #book .spreads{bottom:78px}
+ #book .board{bottom:70px}
+}
+
+/* Postcard colour dots were 18px: too small to tap or click reliably. */
+#s-postcard .inks button{min-width:24px;min-height:24px}
+
+/* Short phone: the two guest cards were squeezed and their text was cut; let the page scroll instead. */
+@media(max-width:600px) and (max-height:760px){
+ #s-santa .page-inner{height:auto!important;min-height:100%}
+ #s-santa .sheet-card,#s-santa .sheet-card>.body{height:auto!important;flex:none}
+ #s-santa .sheet-content,#s-santa .elders,#s-santa .elder{height:auto}
+ #s-santa .elders{grid-template-rows:auto auto}
+ #s-santa .elder{min-height:176px}
+}
+
+/* Short laptop: the opened fortune was cut off at top and bottom. */
+@media(min-width:1000px) and (max-height:700px){
+ .s-fal .fal-inner:has(.fal-stage.opened) .fal-steps{display:none}
+ .s-fal .fal-stage.opened .divan{min-height:240px}
+ .s-fal .fal-stage.opened .fal-page{justify-content:safe center;gap:4px;padding:6px 10px}
+ .s-fal .fal-stage.opened .fal-page .sep .ic{width:26px;height:26px}
+ .s-fal .fal-stage.opened .beit{font-size:17px;line-height:1.8}
+ .s-fal .fal-inner:has(.fal-stage.opened) .fal-actions{height:auto}
+}
+
+/* Phone and tablet: the "bigger text" button did nothing, because most text has fixed pixel sizes. */
+@media(max-width:999px){
+ html[data-zoom="1"] .page-inner{zoom:1.12!important}
+ html[data-zoom="2"] .page-inner{zoom:1.24!important}
+}
+
+/* Bigger text on laptops: the guest art and the Divan cover collapsed to strips. */
+@media(min-width:601px){
+ html:is([data-zoom="1"],[data-zoom="2"]) #s-santa .el-stage{min-height:210px}
+ html:is([data-zoom="1"],[data-zoom="2"]) .s-fal .fal-stage:not(.opened){min-height:250px}
+ html:is([data-zoom="1"],[data-zoom="2"]) .s-fal .fal-stage:not(.opened) .divan{width:190px;height:250px}
+}
+
+/* Bigger text on phones: the first page's top line was cut at the side. */
+@media(max-width:600px){html:is([data-zoom="1"],[data-zoom="2"]) .s-welcome .pg-top{white-space:normal}}
+
+/* Phone: the pop-up card's hint line filled in after sizing, pushing the card's bottom edge out of view. Reserve the line. */
+@media(max-width:600px){.zv .zv-hint{min-height:1.9em}}
+
+/* v19.2: the sleigh sits straight on the paper, with no picture box behind the bird */
+html body .s-welcome figure.hello-art.hello-sleigh{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .s-welcome .hello-sign .mascot{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* v19.2: celebration when everything on the korsi has been tried */
+.reward.yalda-party{background:radial-gradient(circle at 50% 45%,rgba(255,170,60,.55),rgba(142,17,28,.94) 46%,rgba(42,5,12,.97) 100%)}
+.yalda-party .reward-card{z-index:2}
+.party-fly{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.party-fly>span{position:absolute;left:50%;top:45%;display:block;opacity:0}.party-fly svg{display:block;width:100%;height:100%}
+.yalda-party .reward-art{width:min(230px,70%);max-height:32dvh;object-fit:contain}
+
+/* v19.3: the spot game's prize, a phone wallpaper, as one chip in the game's toolbar */
+html body .pill.spot-prize{display:inline-flex;align-items:center;gap:8px;padding-block:2px}
+.spot-prize img{width:18px;height:38px;object-fit:cover;border-radius:4px;border:1px solid var(--ink,#181515);flex:none}
+.spot-prize:not(.won) img{filter:blur(1.5px) saturate(.5);opacity:.7}
+html body .pill.spot-prize.won{background:#ffca3c;color:#181515}
+.reward-wall{display:block;width:auto;height:min(250px,34dvh);margin:4px auto 6px;border-radius:14px;border:3px solid var(--ink,#181515);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.reward-card a.btn{text-decoration:none}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مجله‌ی دیسمبر · شب‌های برفی</title>
+<meta name="description" content="مجله‌ی دیسمبر: یه مجله‌ی شخصی با ادونت کلندر، کریسمس و یلدا، بازی، موسیقی و دستور پخت. ساخته‌ی Feshi Shahrabi.">
+<meta name="theme-color" content="#121016">
+<link rel="icon" href="assets/img/mark.svg">
+<link rel="preload" href="assets/fonts/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=1.0">
+</head>
+<body class="closed">
+<a class="skip" id="skip" href="#book">برو به محتوای صفحه</a>
+<div id="village" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <button id="brand" class="brand" type="button" aria-label="برگشت به جلد">
+    <img src="assets/img/mark.svg" alt="" width="42" height="46">
+    <span><b>مجله‌ی دیسمبر</b><small>۲۰۲۶</small></span>
+  </button>
+  <div class="top-actions">
+    <button id="toc-btn" class="pill" type="button" aria-expanded="false">فهرست</button>
+    <button id="sound-btn" class="pill icon off" type="button" aria-pressed="false" aria-label="صدا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-5v16l-5-5H4Z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8.5q3 3.500 0 7M18.500 6q5 6 0 12"/></g><path class="slash" d="M15 8l7 8M22 8l-7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button id="theme-btn" class="pill" type="button" aria-pressed="false">تم پیکسلی</button>
+    <button id="snow-btn" class="pill icon" type="button" aria-pressed="true" aria-label="برف" title="برف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button id="text-btn" class="pill icon" type="button" aria-label="تغییر اندازه‌ی متن" title="اندازه‌ی متن">آ+</button>
+    <button id="calm-btn" class="pill icon" type="button" aria-pressed="false" aria-label="توقف حرکت‌ها" title="توقف حرکت‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<nav id="toc" class="toc" hidden aria-label="فهرست"></nav>
+
+<section id="cover" class="cover" aria-label="جلد">
+  <p class="h-note">این ماه با هم می‌ریم توی <b>برف</b>، دستکشت یادت نره!</p>
+  <h1 class="h-title"><span class="h-star-ic" aria-hidden="true">★</span> شب برفی</h1>
+  <div class="hero-wrap"><div id="hero-art" class="hero-art"></div>
+    <button id="open-front" class="tome" type="button" tabindex="-1" aria-hidden="true">
+      <span class="t-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="t-paper" aria-hidden="true"></span>
+      <span class="t-cover" aria-hidden="true">
+        <span class="face front">
+          <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet">
+            <g fill="none" stroke="#cfd8d8" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M62 112c30-44 98-42 92-14-4 18-40 8-24-12 20-24 70-22 96 4"/><path d="M318 150l38-22m-34 36 44-6m-40 20 34 12"/><path d="M96 342q26-14 52 0t52 0 52 0 52 0"/><path d="M130 366l24 10 22-14 24 16 24-16 22 14 26-10"/></g>
+            <g class="chalk" fill="#f4f6f2" text-anchor="middle" font-family="Vazirmatn" font-weight="900" direction="rtl"><text x="200" y="196" font-size="82" transform="rotate(-5 200 196)">دیسمبر</text><text x="206" y="262" font-size="40" fill="#c9d2d3" transform="rotate(-3 206 262)">راهنمای مصوّرِ</text><text x="196" y="320" font-size="62" transform="rotate(-4 196 320)">شب‌های برفی</text><text x="200" y="428" font-size="22" font-family="Vazirmatn" fill="#aeb9bb">ساخته‌ی فشی · ۲۰۲۶</text></g>
+            <image href="assets/img/mark.svg" x="296" y="34" width="70" height="76"/><g transform="translate(70 442)"><path d="M0 14C20-4 38 6 40 14 26 22 8 26 0 14ZM80 14C60-4 42 6 40 14c14 8 32 12 40 0Z" fill="#4a7a5e"/><circle cx="34" cy="18" r="7" fill="#d62c36"/><circle cx="47" cy="19" r="7" fill="#d62c36"/><circle cx="41" cy="8" r="7" fill="#d62c36"/></g>
+            <g fill="#fff"><circle cx="52" cy="60" r="2.500"/><circle cx="330" cy="74" r="3.500"/><circle cx="286" cy="40" r="2"/><circle cx="120" cy="38" r="3"/><circle cx="352" cy="300" r="2.500"/><circle cx="44" cy="260" r="3"/><circle cx="300" cy="470" r="2.500"/><circle cx="352" cy="418" r="2"/></g>
+          </svg>
+        </span>
+        <span class="face inside"></span>
+      </span>
+    </button>
+  </div>
+  <p class="h-dedic">این مجله تقدیم به همه‌ی اون‌هایی که این زمستون از خونه دورن.</p>
+  <div class="cover-btns">
+    <button class="btn navy" id="open-sound" type="button">بریم توی برف ↓</button>
+    <button class="btn ghost" id="open-toc" type="button">فهرست زمستون</button>
+    <button class="link" id="open-mute" type="button">بی‌صدا</button>
+  </div>
+</section>
+
+<main id="book" class="book" aria-live="polite" hidden>
+  <div id="decor" class="decor" aria-hidden="true"></div>
+  <div class="board" aria-hidden="true"></div>
+  <div id="spreads" class="spreads"></div>
+  <button id="prev" class="arrow prev" type="button" aria-label="صفحه‌ی قبل"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 13q18-4 34-1m-10-9q4 6 11 9-7 3-10 9" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button>
+  <button id="next" class="arrow next" type="button" aria-label="صفحه‌ی بعد"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M38 13q-18-4-34-1m10-9q-4 6-11 9 7 3 10 9" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button>
+  <div class="dots-wrap"><span id="where" class="where" aria-live="off"></span><ol id="dots" class="dots"></ol></div>
+</main>
+
+<footer class="foot">
+  <span>مجله‌ی دیسمبر · ساخته‌ی <bdi>Feshi Shahrabi</bdi></span>
+  <span class="foot-links"><button type="button" id="share">اشتراک‌گذاری</button></span>
+</footer>
+
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/art.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/cuts.js"></script>
+<script src="js/snow.js"></script>
+<script src="js/audio.js?v=1.0"></script>
+<script src="js/data.js?v=1.0"></script>
+<script src="js/advent-frames.js"></script>
+<script src="js/advent.js?rev=2"></script>
+<script src="js/sections.js?v=1.0"></script>
+<script src="js/games.js?v=1.0"></script>
+<script src="js/winter.js"></script>
+<script src="js/chars.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/cozy.js"></script>
+<script src="js/v8-art.js?v=1.0"></script>
+<script src="js/book.js?v=1.0"></script>
+<script src="js/zine.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/postcard.js?v=1.0"></script>
+<script src="js/pixel.js"></script>
+<script src="js/page-fit.js?v=1.0"></script>
+<script src="js/paper-turn.js"></script>
+<script src="js/v12.js"></script>
+<script src="js/polish-v16.js"></script>
+<script src="js/refinements-v17.js"></script>
+<script src="js/main.js?v=1.0"></script>
+<script src="js/winter-miniatures.js"></script>
+<script src="js/responsive.js"></script>
+</body>
+</html>
